@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR — Fashion Beyond Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="noir.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <canvas class="noise" id="noiseCanvas"></canvas>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">N<em>OIR</em></a>
+      <ul class="nav-links">
+        <li><a href="#shop">Boutique</a></li>
+        <li><a href="#artisans">Artisans</a></li>
+        <li><a href="#editorial">Editorial</a></li>
+        <li><a href="#about">Maison</a></li>
+        <li id="dashNav" class="hidden"><a href="#" id="dashNavLink">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchToggle" title="Search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="nav-icon" id="wishlistToggle" title="Wishlist">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="nbadge" id="wBadge">0</span>
+        </button>
+        <button class="nav-icon" id="cartToggle" title="Cart">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="23" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="nbadge" id="cBadge">0</span>
+        </button>
+        <button class="btn-enter" id="authBtn">Enter</button>
+      </div>
+    </div>
+    <div class="search-drop" id="searchDrop">
+      <input class="search-input" id="searchInput" type="text" placeholder="Search the collection…" autocomplete="off" />
+      <span class="search-hint" id="searchHint"></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="mesh"></div>
+    </div>
+    <div class="hero-body">
+      <p class="overline"><span class="gold-dot">◆</span> SS 2026 Collection <span class="gold-dot">◆</span></p>
+      <h1 class="hero-h1">
+        <span class="hw">WEAR</span>
+        <span class="hw italic">THE</span>
+        <span class="hw">FUTURE</span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-sub">Curated luxury from visionary artisans.<br>Where fabric becomes philosophy.</p>
+        <div class="hero-btns">
+          <a href="#shop" class="btn-gold">Explore Collection</a>
+          <button class="btn-outline" id="heroArtisanBtn">Become an Artisan</button>
+        </div>
+      </div>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee" id="marquee">
+        <span>Avant-Garde</span><b>◆</b>
+        <span>Minimalist</span><b>◆</b>
+        <span>Streetwear</span><b>◆</b>
+        <span>Artisanal</span><b>◆</b>
+        <span>Couture</span><b>◆</b>
+        <span>Contemporary</span><b>◆</b>
+        <span>Avant-Garde</span><b>◆</b>
+        <span>Minimalist</span><b>◆</b>
+        <span>Streetwear</span><b>◆</b>
+        <span>Artisanal</span><b>◆</b>
+        <span>Couture</span><b>◆</b>
+        <span>Contemporary</span><b>◆</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="collections" id="collections">
+    <div class="sec-head">
+      <span class="label">Now Showing</span>
+      <h2>Curated Visions</h2>
+    </div>
+    <div class="col-grid">
+      <div class="col-card big" data-cat="Clothing">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80" alt="Avant-Garde"/>
+        <div class="col-info"><h3>Avant-Garde</h3><span>147 pieces</span></div>
+      </div>
+      <div class="col-card" data-cat="Accessories">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Accessories"/>
+        <div class="col-info"><h3>Accessories</h3><span>89 pieces</span></div>
+      </div>
+      <div class="col-card" data-cat="Streetwear">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" alt="Streetwear"/>
+        <div class="col-info"><h3>Streetwear</h3><span>156 pieces</span></div>
+      </div>
+      <div class="col-card" data-cat="Footwear">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Footwear"/>
+        <div class="col-info"><h3>Footwear</h3><span>64 pieces</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="sec-head shop-head">
+      <div><span class="label">The Collection</span><h2>Trending Now</h2></div>
+      <div class="shop-controls">
+        <div class="pills" id="pills">
+          <button class="pill active" data-cat="">All</button>
+          <button class="pill" data-cat="Clothing">Clothing</button>
+          <button class="pill" data-cat="Accessories">Accessories</button>
+          <button class="pill" data-cat="Footwear">Footwear</button>
+          <button class="pill" data-cat="Streetwear">Streetwear</button>
+        </div>
+        <select class="sort-sel" id="sortSel">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price ↑</option>
+          <option value="price-desc">Price ↓</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="no-results hidden" id="noResults">
+      <p>No pieces found.</p>
+      <button class="btn-outline-sm" onclick="NOIR.filter.reset()">Clear filters</button>
+    </div>
+  </section>
+
+  <!-- EDITORIAL -->
+  <section class="editorial" id="editorial">
+    <div class="ed-inner">
+      <div class="ed-text">
+        <span class="label">The Movement</span>
+        <h2>Fashion<br><em>is a language.</em></h2>
+        <p>NOIR exists at the intersection of radical craft and quiet luxury. Every piece was made by a human who obsessed over it.</p>
+        <a href="#artisans" class="btn-gold">Meet the Makers</a>
+      </div>
+      <div class="ed-visual">
+        <div class="img-stack">
+          <img class="stack-back" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt=""/>
+          <img class="stack-front" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt=""/>
+          <div class="stack-chip"><span id="artisanCount">500+</span><small>Artisans</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTISANS -->
+  <section class="artisans" id="artisans">
+    <div class="sec-head"><span class="label">Meet the Creators</span><h2>Featured Artisans</h2></div>
+    <div class="art-grid" id="artGrid"></div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><span class="snum" data-to="10000">0</span><small>Products</small></div>
+    <div class="sdiv">◆</div>
+    <div class="stat"><span class="snum" data-to="500">0</span><small>Artisans</small></div>
+    <div class="sdiv">◆</div>
+    <div class="stat"><span class="snum" data-to="50">0</span><small>Countries</small></div>
+    <div class="sdiv">◆</div>
+    <div class="stat"><span class="snum" data-to="98">0</span><small>% Satisfied</small></div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="about">
+    <div class="nl-inner">
+      <div><span class="label">Insider Access</span><h2>Stay in the NOIR</h2><p>New drops. Private sales. Artisan stories.</p></div>
+      <form id="nlForm" class="nl-form">
+        <input type="email" placeholder="your@email.com" required class="nl-inp" />
+        <button type="submit" class="btn-gold">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="f-brand">
+        <span class="f-logo">NOIR</span>
+        <p>Fashion Beyond Form</p>
+        <div class="f-socials">
+          <a href="#">IG</a><a href="#">TW</a><a href="#">TK</a>
+        </div>
+      </div>
+      <div class="f-cols">
+        <div><h5>Shop</h5><a href="#shop">All Products</a><a href="#shop">New Arrivals</a><a href="#shop">Sale</a></div>
+        <div><h5>Artisan</h5><a href="#" id="fArtisanLink">Apply to Sell</a><a href="#">Resources</a><a href="#">Pricing</a></div>
+        <div><h5>Support</h5><a href="#">Help Center</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+      </div>
+    </div>
+    <div class="footer-bot"><span>© 2026 NOIR. All rights reserved.</span><span>Paris · Tokyo · New York</span></div>
+  </footer>
+
+  <!-- OVERLAYS -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head"><h3>Your Bag <span id="cartCt">0</span></h3><button class="dclose" id="cartClose">✕</button></div>
+    <div class="drawer-body" id="cartBody"><div class="dempty"><div class="dempty-icon">◯</div><p>Your bag is empty</p><a href="#shop" class="btn-outline-sm" onclick="NOIR.cart.close()">Explore</a></div></div>
+    <div class="drawer-foot hidden" id="cartFoot">
+      <div class="totals"><div class="tr"><span>Subtotal</span><span id="cartSub">$0</span></div><div class="tr"><span>Shipping</span><span class="gold">Complimentary</span></div></div>
+      <div class="total-row"><span>Total</span><span id="cartTot">$0</span></div>
+      <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout</button>
+      <p class="small-note">Free returns within 30 days</p>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="drawer wl-drawer" id="wlDrawer">
+    <div class="drawer-head"><h3>Wishlist <span id="wlCt">0</span></h3><button class="dclose" id="wlClose">✕</button></div>
+    <div class="drawer-body" id="wlBody"><div class="dempty"><div class="dempty-icon">♡</div><p>Nothing saved yet</p></div></div>
+  </aside>
+
+  <!-- PRODUCT MODAL -->
+  <div class="pmodal" id="pmodal">
+    <button class="mclose" id="pmodalClose">✕</button>
+    <div class="pmodal-inner">
+      <div class="pmodal-gallery">
+        <div class="pmain-wrap"><img id="pmainImg" src="" alt=""/></div>
+        <div class="pthumbs" id="pthumbs"></div>
+      </div>
+      <div class="pmodal-info">
+        <div class="pinfo-top">
+          <span class="pbrand" id="pbrand"></span>
+          <button class="pwish" id="pwish">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <h2 class="pname" id="pname"></h2>
+        <div class="pprice-row"><span class="pprice" id="pprice"></span><span class="poriginal" id="poriginal"></span></div>
+        <p class="pdesc" id="pdesc"></p>
+        <div class="partisan" id="partisan">
+          <img id="partImg" src="" alt=""/>
+          <div><strong id="partName"></strong><small id="partLoc"></small></div>
+        </div>
+        <div class="pselect"><label>Color — <span class="sv" id="colorLabel">Select</span></label><div class="swatches" id="colorSwatches"></div></div>
+        <div class="pselect"><label>Size — <span class="sv" id="sizeLabel">Select</span></label><div class="sizes" id="sizeButtons"></div></div>
+        <div class="pselect pqty"><label>Qty</label><div class="qty-row"><button class="qbtn" id="qminus">−</button><span id="qval">1</span><button class="qbtn" id="qplus">+</button></div></div>
+        <div class="pstock" id="pstock"></div>
+        <button class="btn-addbag" id="addBagBtn">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="amodal" id="amodal">
+    <button class="mclose aclose" id="authClose">✕</button>
+    <div class="amodal-left">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt=""/>
+      <div class="amodal-quote">"Luxury is not about price.<br>It is about choice."</div>
+    </div>
+    <div class="amodal-right">
+      <div class="atabs"><button class="atab active" id="tLogin" onclick="NOIR.auth.tab('login')">Sign In</button><button class="atab" id="tSignup" onclick="NOIR.auth.tab('signup')">Create Account</button></div>
+      <div class="aform" id="loginWrap">
+        <h3>Welcome Back</h3>
+        <form id="loginForm">
+          <div class="fg"><label>Email</label><input type="email" id="lEmail" placeholder="you@email.com" required/></div>
+          <div class="fg"><label>Password</label><input type="password" id="lPass" placeholder="••••••••" required/></div>
+          <button type="submit" class="btn-auth-sub">Sign In</button>
+        </form>
+        <p class="aswitch">No account? <button onclick="NOIR.auth.tab('signup')">Create one</button></p>
+      </div>
+      <div class="aform hidden" id="signupWrap">
+        <h3>Join NOIR</h3>
+        <div class="roles">
+          <button class="role active" id="roleBuyer" onclick="NOIR.auth.role('buyer')"><span>🛍️</span><p>Buyer</p></button>
+          <button class="role" id="roleArtisan" onclick="NOIR.auth.role('artisan')"><span>🎨</span><p>Artisan</p></button>
+        </div>
+        <form id="signupForm">
+          <div class="fg"><label>Full Name</label><input type="text" id="sName" required/></div>
+          <div class="fg"><label>Email</label><input type="email" id="sEmail" required/></div>
+          <div class="fg"><label>Password</label><input type="password" id="sPass" required/></div>
+          <div id="artExtra" class="hidden"><div class="fg"><label>Brand Name</label><input type="text" id="sBrand"/></div></div>
+          <button type="submit" class="btn-auth-sub">Create Account</button>
+        </form>
+        <p class="aswitch">Member? <button onclick="NOIR.auth.tab('login')">Sign in</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTISAN APPLICATION -->
+  <div class="artmodal" id="artmodal">
+    <button class="mclose" id="artmodalClose">✕</button>
+    <div class="artmodal-inner">
+      <span class="label">Exclusive Program</span>
+      <h2>Apply as an Artisan</h2>
+      <p>NOIR is by invitation — but your work can get you here.</p>
+      <form id="artisanForm">
+        <div class="artform-grid">
+          <div class="fg"><label>Brand Name *</label><input type="text" id="aBrand" required placeholder="Maison Duroc"/></div>
+          <div class="fg"><label>Location *</label><input type="text" id="aLocation" required placeholder="City, Country"/></div>
+          <div class="fg"><label>Portfolio URL *</label><input type="url" id="aPortfolio" required placeholder="https://…"/></div>
+          <div class="fg"><label>Email *</label><input type="email" id="aEmail" required placeholder="you@brand.com"/></div>
+          <div class="fg full"><label>Describe Your Craft *</label><textarea id="aDesc" rows="4" required placeholder="Process, materials, aesthetic…"></textarea></div>
+          <div class="fg"><label>Monthly Capacity *</label><select id="aCap" required><option value="">Select…</option><option>1–10 pieces</option><option>11–50 pieces</option><option>51–200 pieces</option><option>200+ pieces</option></select></div>
+        </div>
+        <button type="submit" class="btn-auth-sub">Submit Application</button>
+        <p class="art-note">Every application reviewed personally. Response within 5–7 days.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard hidden" id="dashboard">
+    <aside class="dash-side">
+      <div class="dash-logo">NOIR<em>Studio</em></div>
+      <nav class="dash-nav">
+        <button class="dlink active" data-panel="overview">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </button>
+        <button class="dlink" data-panel="products">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="23" y2="6"/></svg>
+          Products
+        </button>
+        <button class="dlink" data-panel="orders">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          Orders
+        </button>
+        <button class="dlink" data-panel="revenue">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          Revenue
+        </button>
+      </nav>
+      <button class="dash-back" id="dashBack">← Back to Store</button>
+    </aside>
+    <main class="dash-main">
+      <div class="dpanel active" id="panelOverview">
+        <div class="dphead"><h2>Overview</h2><span class="label" id="dashWelcome"></span></div>
+        <div class="kpis">
+          <div class="kpi"><span>Revenue (MTD)</span><h3 id="kpiRev">$0</h3><em class="pos">+12.4%</em></div>
+          <div class="kpi"><span>Products</span><h3 id="kpiProds">0</h3><em class="pos">+2 this week</em></div>
+          <div class="kpi"><span>Orders</span><h3 id="kpiOrds">0</h3><em class="pos">+8 this week</em></div>
+          <div class="kpi"><span>Avg. Rating</span><h3>4.9 ★</h3><em>47 reviews</em></div>
+        </div>
+        <div class="dash-activity"><h4>Recent Activity</h4><div id="dActivity"></div></div>
+      </div>
+      <div class="dpanel" id="panelProducts">
+        <div class="dphead"><h2>My Products</h2><button class="btn-gold-sm" id="addProdBtn">+ Add Product</button></div>
+        <div class="dpform hidden" id="dpform">
+          <h4 id="dpformTitle">Add Product</h4>
+          <input type="hidden" id="editId"/>
+          <div class="dpform-grid">
+            <div class="fg"><label>Name *</label><input type="text" id="pName"/></div>
+            <div class="fg"><label>Brand</label><input type="text" id="pBrand"/></div>
+            <div class="fg"><label>Category</label><select id="pCat"><option>Clothing</option><option>Accessories</option><option>Footwear</option><option>Streetwear</option></select></div>
+            <div class="fg"><label>Price *</label><input type="number" id="pPrice" min="1"/></div>
+            <div class="fg"><label>Badge</label><select id="pBadge"><option value="">None</option><option value="new">New</option><option value="sale">Sale</option><option value="limited">Limited</option></select></div>
+            <div class="fg"><label>Image 1 URL *</label><input type="url" id="pImg1"/></div>
+            <div class="fg"><label>Image 2 URL</label><input type="url" id="pImg2"/></div>
+            <div class="fg"><label>Sizes (comma-sep)</label><input type="text" id="pSizes" placeholder="S, M, L, XL"/></div>
+            <div class="fg"><label>Colors (comma-sep)</label><input type="text" id="pColors" placeholder="Black, Ivory"/></div>
+            <div class="fg full"><label>Description *</label><textarea id="pDesc" rows="3"></textarea></div>
+          </div>
+          <div class="dpform-actions"><button class="btn-gold-sm" id="saveProdBtn">Save</button><button class="btn-outline-sm" id="cancelProdBtn">Cancel</button></div>
+        </div>
+        <div class="dp-grid" id="dpGrid"></div>
+      </div>
+      <div class="dpanel" id="panelOrders">
+        <div class="dphead"><h2>Orders</h2><span class="label">Simulated</span></div>
+        <div class="orders-list" id="ordersList"></div>
+      </div>
+      <div class="dpanel" id="panelRevenue">
+        <div class="dphead"><h2>Revenue</h2><span class="label">Last 6 months</span></div>
+        <div class="kpis">
+          <div class="kpi"><span>Gross</span><h3>$14,820</h3><em class="pos">+18% YoY</em></div>
+          <div class="kpi"><span>Commission 12%</span><h3>$1,778</h3><em>Platform fee</em></div>
+          <div class="kpi"><span>Net Earnings</span><h3>$13,042</h3><em class="pos">After fees</em></div>
+          <div class="kpi"><span>Pending</span><h3>$2,340</h3><em>Processing</em></div>
+        </div>
+        <div class="revchart"><h4>Monthly Revenue</h4>
+          <div class="rcbars">
+            <div class="rcbar"><div class="rbar" style="--h:55%"><b>$1.8k</b></div><small>Sep</small></div>
+            <div class="rcbar"><div class="rbar" style="--h:70%"><b>$2.3k</b></div><small>Oct</small></div>
+            <div class="rcbar"><div class="rbar" style="--h:62%"><b>$2.0k</b></div><small>Nov</small></div>
+            <div class="rcbar"><div class="rbar" style="--h:90%"><b>$2.9k</b></div><small>Dec</small></div>
+            <div class="rcbar"><div class="rbar" style="--h:78%"><b>$2.5k</b></div><small>Jan</small></div>
+            <div class="rcbar"><div class="rbar" style="--h:100%"><b>$3.3k</b></div><small>Feb</small></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toasts" id="toasts"></div>
+
+  <script src="noir.js"></script>
+</body>
+</html>
